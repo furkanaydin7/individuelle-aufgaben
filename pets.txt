@@ -1,0 +1,2 @@
+0;DOG;MALE;tets
+1;DOG;FEMALE;test2
