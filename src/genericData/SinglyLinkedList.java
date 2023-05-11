@@ -48,33 +48,32 @@ public class SinglyLinkedList<T> {
 	
 	// Removing element
 	public T remove(int position) throws ListException {
-		T element;
+		T removedElement;
 		ListElement<T> cursor = head;
 		
+		if (position < 0) {
+			throw new ListException(ListErrorCode.PositionTooSmall);
+		}
+		
+		if (cursor == null) {
+			throw new ListException(ListErrorCode.PositionTooLarge);
+		}
+		
 		if (position == 0) {
-			if (cursor == null) {
-				throw new ListException(ListErrorCode.PositionTooLarge);
-			}
-			element = cursor.getData();
+			removedElement = cursor.getData();
 			head = cursor.next;
 		}
 		else if (position > 0) {
 			for (int pos = 1; pos < position; pos++) {
-				if (cursor == null) {
-					throw new ListException(ListErrorCode.PositionTooLarge);
-				}
 				cursor = cursor.next;
 			}
-			if (cursor == null) {
-				throw new ListException(ListErrorCode.PositionTooLarge);
-			}
-			element = cursor.getData();
+			removedElement = cursor.next.getData();
 			cursor.next = cursor.next.next;
 		}
 		else {
 			throw new ListException(ListErrorCode.PositionTooSmall);
 		}
-		return element;
+		return removedElement;
 	}
 	
 	// Getting the size of the list
